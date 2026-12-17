@@ -2,6 +2,7 @@
 
 上限：80 行（嚴格限制）
 用途：提供下一輪對話 AI 的專案現況快照
+records_pending: [WF-HANDOFF.md, WF-PROGRESS.md, WF-CONCLUSION.md, WF-DATA.md, WF-SQL.md, WF-DEBT.md]（本批修訂 commit 後清空為 []）
 
 ---
 
@@ -9,31 +10,23 @@
 
 | 欄位 | 值 |
 |---|---|
-| 對話編號 | ai-wa-fs-001 |
-| 本次範圍 | 從零建立 93 專案（Vue 3 + Element Plus + Supabase），完成所有核心財務功能與資料庫建置 |
-| 狀態 | 核心功能已全數上線，等待實機驗收與正式資料錄入 |
+| 對話編號 | ai-wa-fs-003 |
+| 下一個對話編號 | ai-wa-fs-004 |
+| 本次範圍 | 登入後只讀驗收、Supabase RLS live 實查與 Phase 0+Phase 1 方案 B 修正、六份 WF 紀錄同步 |
+| 狀態 | 核心功能已上線並完成登入驗收；RLS P0 暴露已封閉並驗證；四個計算問題待拍板 |
 
 ---
 
 ## 二、議題進度與重大變更
 
-1. **全新架構（取代 90 專案）**：
-   - 前端：Vue 3 + Vite + Element Plus + Pinia。
-   - 後端：Supabase (PostgreSQL)，捨棄 Firebase RTDB。
-   - 部署：Cloudflare Pages。
-2. **突破網路封鎖（代理轉發）**：
-   - 建立 `functions/api/supabase/[[path]].js`，將對 Supabase 的請求透過 Cloudflare 代理轉發，繞過電信商 DNS 封鎖。
-   - 前端 `supabaseUrl` 設為 `window.location.origin + '/api/supabase'`。
-3. **虛擬 Email 登入機制**：
-   - 帳號輸入 `admin`，系統自動補齊 `@fs-app.com` 作為 Supabase Auth 驗證。
-4. **七大核心頁面實作完成**：
-   - 工作台（總資產、對帳、分類分析）。
-   - 收支流水（表格/看板、固定支出匯入、自訂分類）。
-   - 待轉帳表（按對象分組結算）。
-   - 保險供款（年繳平攤、自動推算進度、一鍵已轉）。
-   - 基金投資（關聯保單自動算成本、歷史快照、提款記錄）。
-   - 年度報表（保險與收支統計、CSV 匯出）。
-   - 系統設定（成員、分類、固定支出、資料重置）。
+1. **登入後只讀驗收完成（2026-12-17）**：
+   - 年度／月度／成員／待辦／保險／基金主要總額對平，全部主要頁面可載入。
+   - 未驗證：寫入操作、桌面版面、真機 PWA、後端逐筆一致性。
+2. **RLS P0 暴露證實並已修正**：
+   - 原況：12 表 ALL＋`USING(true)` policy、`expense_categories` 開放 anon、公開 sign-up 開啟。
+   - 修正：sign-up 關閉、anon grant 全收回（驗證 0 列）、新增 `family_members` 對應表與 `private.is_family_member()`、12 表改「Family members only」policy。
+   - 財務資料零改動；修正後網站登入 5 頁資料正常。決策見 WF-CONCLUSION D-93-007。
+3. **架構不變**：Vue 3 + Element Plus、Supabase、Cloudflare Pages 代理、虛擬 Email 登入。
 
 ---
 
@@ -41,9 +34,9 @@
 
 | # | 優先確認 |
 |---|---|
-| 1 | 確認 `.github/workflows` 中是否有正確的部署腳本，或依賴 Cloudflare Pages 自動化。 |
-| 2 | 確認 Supabase 的 `[[path]].js` 代理是否正常轉發（可查看 Network 狀態碼）。 |
-| 3 | 確認 PWA 設定 (`vite.config.js`) 與 `main.js` 中的 `registerSW` 是否正常運作。 |
+| 1 | Auth sign-up 維持關閉；新帳戶由 Dashboard 建立並加入 `family_members`。 |
+| 2 | 12 表 policy 均為「Family members only」，無 `true`、無 anon；anon grant 為 0。 |
+| 3 | Cloudflare 代理與 PWA 快取正常；正式網址 https://ai-wa-fs.pages.dev/ 。 |
 
 ---
 
@@ -51,9 +44,13 @@
 
 | 項目 | 狀態 |
 |---|---|
-| 實機測試 PWA 加到主畫面 | 待執行 |
-| 將 90 專案正式廢棄或封存 | 待處理 |
-| 將 Vue + Supabase 架構經驗寫入 W 包 (W-08) | 待處理 |
+| 保險三口徑／成員頁已供滿保單 | 待拍板（應平攤 vs 已轉） |
+| 基金總盈虧未計已提款 | 待拍板（提款去向） |
+| 銀行結餘月初未標示／對帳模型 | 待拍板 |
+| 年度分類疑似欄位誤讀 | 待逐欄複核 |
+| Phase 2：Auth 細項、Data API、CORS、文件 | 待排期 |
+| 實機 PWA、寫入操作、桌面版面驗證 | 待執行 |
+| 90 專案凍結／封存 | 跨專案待決 |
 
 ---
 
@@ -61,12 +58,12 @@
 
 | 順序 | 動作 |
 |---|---|
-| 1 | 使用「系統設定 -> 資料管理」清空所有測試資料，開始正式記帳。 |
-| 2 | 檢視「年度報表」與「基金投資」的計算結果是否符合 Excel 預期。 |
-| 3 | 將本次架構寫入體系 W 包（`W-08-vue-supabase.md`），完成知識沉澱。 |
+| 1 | 使用者拍板四個計算問題業務定義後再改程式。 |
+| 2 | 排期 Phase 2 縱深防禦。 |
+| 3 | 本批六份 WF commit 後清空 records_pending，重新生成 93-SP。 |
 
 /* ═══ EOF ═══
 F: AI-General/docs/p93/WF-HANDOFF.md
-V: 1793811700
-W: ai-wa-fs-001
+V: 1797510904
+W: ai-wa-fs-003
 ═══ */
