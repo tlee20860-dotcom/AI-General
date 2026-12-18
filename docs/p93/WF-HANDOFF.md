@@ -2,7 +2,7 @@
 
 上限：80 行（嚴格限制）
 用途：提供下一輪對話 AI 的專案現況快照
-records_pending: [WF-HANDOFF.md, WF-PROGRESS.md, WF-CONCLUSION.md, WF-DATA.md, WF-SQL.md, WF-DEBT.md]（本批修訂 commit 後清空為 []）
+records_pending: []（六份 WF 已於 2026-12-18 merge 入 main，PR #1）
 
 ---
 
@@ -64,6 +64,6 @@ records_pending: [WF-HANDOFF.md, WF-PROGRESS.md, WF-CONCLUSION.md, WF-DATA.md, W
 
 /* ═══ EOF ═══
 F: AI-General/docs/p93/WF-HANDOFF.md
-V: 1797510904
+V: 1797552903
 W: ai-wa-fs-003
 ═══ */
