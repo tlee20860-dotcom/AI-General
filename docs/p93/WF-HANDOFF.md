@@ -13,7 +13,7 @@ records_pending: []（六份 WF 已於 2026-12-18 merge 入 main，PR #1）
 | 對話編號 | ai-wa-fs-003 |
 | 下一個對話編號 | ai-wa-fs-004 |
 | 本次範圍 | 登入後只讀驗收、Supabase RLS live 實查與 Phase 0+Phase 1 方案 B 修正、六份 WF 紀錄同步 |
-| 狀態 | 核心功能已上線並完成登入驗收；RLS P0 暴露已封閉並驗證；保險口徑已修正並驗證，其餘三個計算問題待拍板 |
+| 狀態 | 核心功能已上線並完成登入驗收；RLS P0 暴露已封閉並驗證；保險、基金、年度分類口徑已修正並驗證；銀行對帳 Ken 決定不處理 |
 
 ---
 
@@ -64,6 +64,6 @@ records_pending: []（六份 WF 已於 2026-12-18 merge 入 main，PR #1）
 
 /* ═══ EOF ═══
 F: AI-General/docs/p93/WF-HANDOFF.md
-V: 1797556494
+V: 1797599639
 W: ai-wa-fs-003
 ═══ */
