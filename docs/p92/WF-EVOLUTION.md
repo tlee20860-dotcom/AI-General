@@ -1,6 +1,6 @@
 # WF-EVOLUTION (p92 UPGRADE-WO)
 
-**最後更新時間**: 2026-11-09
+**最後更新時間**: 2026-12-18
 **用途**: 記錄本專案的重大結構變更與進化史，供後續 AI 與開發者追溯架構決策的時序脈絡。
 
 ---
@@ -29,6 +29,7 @@
 | 2026-11-02 | 結構重構 | 新增「製程模板」管理，並與工單類別綁定；匯入時自動套用對應模板。 | 滿足不同產品線有不同生產 SOP 的需求。 | `src/domain/parser.js`、`src/pages/settings-basic.js`、`src/ui/order-editor.js` |
 | 2026-11-09 | 改名＋增檔 | 專案紀錄檔全面廢除 `P-*` 命名，改為 `WF-*`。既有技術檔更名：`P-Architecture.md` ➜ `WF-ARCH.md`、`P-Data.md` ➜ `WF-DATA.md`、`P-Dev-SOP.md` ➜ `WF-SOP.md`；新增 4 寶：`WF-EVOLUTION.md`、`WF-REJECTED.md`、`WF-DEBT.md`、`WF-ARCHIVE.md`。 | 對齊體系 SV14 七寶對稱架構（A-00 §4.4、§5.5）與詞 101。 | `AI-General/docs/p92/` 全目錄 |
 | 2026-11-09 | 功能強化 | 全域搜尋支援物料：`flattenOrder` 將 `materials` 陣列的 `name` 與 `note` 納入攤平範圍。 | 滿足「在搜索頁輸入大約物料名稱即可搜出相關工單」的需求。 | `src/domain/global-search.js` |
+| 2026-12-18 | 架構重建＋新模式 | 新倉庫 AI-WA-UPWO2 重建上線（Vue 3 + Element Plus + Supabase + Cloudflare Pages，ai-wa-upwo2.pages.dev），舊站 AI-WA-UPWO 並存不動；引入電郵入單自動化（PDF 視覺抽取八欄、輕量檢查自動查郵、逐封完成報告、交貨期提示）。 | 舊站無 Firebase Auth、Firestore 測試模式等 P0 安全債，且輸入路徑不適合 AG-01-樞自動操作；Ken 批准以 93 入帳 app 架構重建。 | 全專案（新站）；舊站維持原狀 |
 
 ---
 
@@ -39,6 +40,7 @@
 | 專案建立與架構奠基 | SV13 | 當時體系為 SV13，紀錄檔為「八檔紀錄更新」架構。 |
 | 四大設定中心重構 | SV13 | 在 SV13 架構下完成，尚未對齊 7 寶。 |
 | 紀錄檔 WF 化與 7 寶對齊 | SV14 | 本次對話（UPGRADE-008）完成，全面對齊 SV14。 |
+| 新站 AI-WA-UPWO2 重建與電郵入單自動化 | SV15 | UPGRADE-009 完成，新舊站並存。 |
 
 ---
 
@@ -56,6 +58,6 @@
 
 /* ═══ EOF ═══
 F: AI-General/docs/p92/WF-EVOLUTION.md
-V: 1794183700
-W: UPGRADE-008
+V: 1797602316
+W: UPGRADE-009
 ═══ */
